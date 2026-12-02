@@ -75,6 +75,16 @@
 .review-question{border:1px solid #e1e7ef;border-left:4px solid #0d6efd;border-radius:9px;padding:16px;margin-bottom:13px;background:#fff}
 .review-question.correct{border-left-color:#198754}
 .review-question.incorrect{border-left-color:#dc3545}
+#candidateWatermark{
+  display:none;position:fixed;inset:0;z-index:0;pointer-events:none;
+  align-items:center;justify-content:center;text-align:center;
+  color:rgba(16,43,78,.13);font-size:clamp(22px,4vw,48px);
+  font-weight:800;line-height:1.7;letter-spacing:2px;
+  transform:rotate(-24deg);white-space:pre-line;overflow:hidden;
+  user-select:none;
+}
+body.assessment-active #candidateWatermark{display:flex}
+body.assessment-active #quizBox>*:not(#candidateWatermark){position:relative;z-index:1}
 @media(max-width:600px){.report-topband{padding:18px;align-items:flex-start}.report-brand img{width:54px;height:54px}.report-brand h2{font-size:21px}.report-ref{font-size:10px}.report-content{padding:20px 16px}.report-meta{grid-template-columns:1fr}.report-detail{border-right:0!important;border-bottom:1px solid #e8edf3!important}.report-detail:last-child{border-bottom:0!important}}
 @media print{
   @page{size:A4;margin:12mm}
@@ -103,6 +113,65 @@
   #reportCard .report-signature img{display:block!important}
   #reportCard{color:#263445!important}
 }
+
+/* CS Vision assessment integrity experience */
+#assessmentNotice,#integrityNotice{
+  position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(9,25,45,.72);backdrop-filter:blur(5px)
+}
+.integrity-dialog{
+  width:min(100%,560px);background:#fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 70px rgba(0,0,0,.28);border:1px solid #e3eaf2
+}
+.integrity-dialog-head{padding:22px 26px;background:#102b4e;color:#fff}
+.integrity-dialog-head h4{margin:0;font-weight:800}
+.integrity-dialog-body{padding:24px 26px;color:#30445e}
+.integrity-dialog-body li{margin:9px 0;line-height:1.5}
+.integrity-dialog-foot{padding:0 26px 24px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#integrityNotice .integrity-dialog-head{background:#8a4b08}
+#integrityNotice.critical .integrity-dialog-head{background:#a52834}
+.integrity-count{font-size:13px;font-weight:800;letter-spacing:.5px;color:#a52834}
+body.assessment-active{overflow:hidden}
+body.assessment-active #quizBox{max-width:1200px;margin:0 auto}
+body.assessment-active .option{min-height:48px}
+/* Keep the examination focused: hide the website chrome and show only the test panel. */
+body.assessment-active{
+  margin:0!important;padding:0!important;overflow:hidden!important;background:#f3f6fa!important;
+  min-height:100vh;min-height:100dvh;
+}
+body.assessment-active > *:not(.container.py-5):not(#assessmentNotice):not(#integrityNotice){
+  display:none!important;
+}
+body.assessment-active > .container.py-5{
+  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+  height:100vh;height:100dvh;min-height:0!important;margin:0!important;padding:12px!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+body.assessment-active > .container.py-5 > *:not(#quizBox):not(#result){display:none!important}
+body.assessment-active #quizBox{
+  display:block!important;width:100%!important;max-width:1200px!important;
+  height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);
+  margin:0 auto!important;padding:clamp(14px,2.5vw,28px)!important;
+  overflow-y:auto!important;overscroll-behavior:contain;border:1px solid #e1e8f0;
+  box-sizing:border-box!important;
+}
+body.assessment-active #quizBox > .d-flex:first-child{
+  position:sticky;top:0;z-index:5;background:#fff;padding:4px 0 10px;
+}
+body.assessment-active #questionPalette{max-height:120px;overflow-y:auto;padding:2px}
+body.assessment-active #quiz{padding-bottom:8px}
+body.assessment-active #quizBox button{touch-action:manipulation}
+@media(max-width:600px){
+  body.assessment-active > .container.py-5{padding:7px!important}
+  body.assessment-active #quizBox{height:calc(100vh - 14px);height:calc(100dvh - 14px);max-height:calc(100dvh - 14px);padding:14px!important}
+  body.assessment-active #questionPalette{max-height:90px}
+}
+@media(max-height:650px){
+  body.assessment-active #questionPalette{max-height:72px}
+  body.assessment-active #quizBox{padding-top:10px!important;padding-bottom:10px!important}
+}
+@media(max-width:600px){.integrity-dialog-head,.integrity-dialog-body{padding:19px}.integrity-dialog-foot{padding:0 19px 19px}}
+
 </style>
 </head>
 
@@ -213,6 +282,7 @@ CS Vision
 </div>
 
 <div id="quizBox" class="quiz-box mt-4" style="display:none">
+ <div id="candidateWatermark" aria-hidden="true"></div>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
   <div>
     <strong id="progress">Question 1</strong>
@@ -238,6 +308,46 @@ CS Vision
 
 <div id="result"></div>
 
+</div>
+
+
+<!-- Professional candidate guidance and assessment integrity notifications -->
+<div id="assessmentNotice" role="dialog" aria-modal="true" aria-labelledby="assessmentNoticeTitle">
+  <div class="integrity-dialog">
+    <div class="integrity-dialog-head">
+      <div class="small text-uppercase mb-2" style="letter-spacing:1.4px;opacity:.8">CS Vision • Online Assessment</div>
+      <h4 id="assessmentNoticeTitle"><i class="fa fa-shield-alt me-2"></i>Assessment Instructions</h4>
+    </div>
+    <div class="integrity-dialog-body">
+      <p class="mb-3">You have selected <strong id="noticeSubjectName">an assessment</strong>. Please read the following instructions before starting.</p>
+      <ul class="mb-0">
+        <li>Keep this assessment tab active and remain on the test screen.</li>
+        <li>The assessment will request full-screen mode when you start.</li>
+        <li>Do not switch tabs, minimise the browser, exit full screen, or attempt browser zoom shortcuts.</li>
+        <li>Your first and second detected violations will show warnings. A third detected violation will automatically submit your test.</li>
+        <li>Make sure your device is charged and your internet connection is stable.</li>
+      </ul>
+      <div class="alert alert-info mt-3 mb-0 small"><strong>Fair assessment notice:</strong> Browser-based monitoring is a deterrent, not a tamper-proof proctoring system. Some device, browser, and operating-system actions cannot be reliably detected or blocked.</div>
+    </div>
+    <div class="integrity-dialog-foot">
+      <button type="button" class="btn btn-primary px-4" id="closeAssessmentNotice">I Understand</button>
+    </div>
+  </div>
+</div>
+<div id="integrityNotice" role="alertdialog" aria-modal="true" aria-labelledby="integrityNoticeTitle">
+  <div class="integrity-dialog">
+    <div class="integrity-dialog-head">
+      <div class="small text-uppercase mb-2" style="letter-spacing:1.4px;opacity:.8">CS Vision • Examination Security</div>
+      <h4 id="integrityNoticeTitle"><i class="fa fa-exclamation-triangle me-2"></i>Assessment Warning</h4>
+    </div>
+    <div class="integrity-dialog-body">
+      <div class="integrity-count mb-2" id="integrityCount">WARNING 1 OF 2</div>
+      <p class="mb-0" id="integrityMessage">A change in the assessment screen was detected. Please return to the test.</p>
+    </div>
+    <div class="integrity-dialog-foot">
+      <button type="button" class="btn btn-primary px-4" id="ackIntegrityNotice">Return to Test</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1213,8 +1323,26 @@ let userEmail = "";
 let timeLeft = TEST_DURATION_MINUTES * 60;
 let timer = null;
 let testSubmitted = false;
+let integrityWarnings = 0;
+let lastViolationAt = 0;
+let integrityNoticeOpen = false;
+let fullscreenRequested = false;
+let assessmentNoticeAcknowledged = false;
 
 window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("closeAssessmentNotice").addEventListener("click", () => {
+    document.getElementById("assessmentNotice").style.display = "none";
+    assessmentNoticeAcknowledged = true;
+  });
+  document.getElementById("ackIntegrityNotice").addEventListener("click", () => {
+    document.getElementById("integrityNotice").style.display = "none";
+    integrityNoticeOpen = false;
+    if (!testSubmitted && integrityWarnings > 0) {
+      // Re-enter full screen after an actual focus/navigation warning.
+      requestAssessmentFullscreen();
+    }
+  });
+
   const list = document.getElementById("subjectList");
   list.innerHTML = "";
   subjects.forEach((subject) => {
@@ -1245,6 +1373,11 @@ function selectTest(element, subject) {
   });
   element.classList.add("active");
   element.setAttribute("aria-pressed", "true");
+
+  // Show the candidate-facing instructions whenever an assessment is selected.
+  document.getElementById("noticeSubjectName").textContent = getFullSubjectName(subject);
+  document.getElementById("assessmentNotice").style.display = "flex";
+  assessmentNoticeAcknowledged = false;
 }
 
 function startTest() {
@@ -1269,6 +1402,14 @@ function startTest() {
     alert("Please select a subject before starting the test.");
     return;
   }
+  if (!assessmentNoticeAcknowledged) {
+    document.getElementById("noticeSubjectName").textContent = getFullSubjectName(selectedTest);
+    document.getElementById("assessmentNotice").style.display = "flex";
+    return;
+  }
+
+  // Full-screen requests must be initiated by a direct user action.
+  requestAssessmentFullscreen();
 
   const bank = questionBank[selectedTest];
   if (!Array.isArray(bank) || bank.length === 0) {
@@ -1292,7 +1433,15 @@ function startTest() {
   userAnswers = new Array(questions.length).fill(null);
   timeLeft = TEST_DURATION_MINUTES * 60;
   testSubmitted = false;
+  integrityWarnings = 0;
+  lastViolationAt = 0;
+  integrityNoticeOpen = false;
+  document.body.classList.add("assessment-active");
+  // Reset the page position so the candidate lands at the beginning of the test.
+  window.scrollTo(0, 0);
 
+  const watermark = document.getElementById("candidateWatermark");
+  watermark.textContent = `${userName}\\n${userEmail}`;
   document.getElementById("userForm").style.display = "none";
   document.getElementById("quizBox").style.display = "block";
   document.getElementById("result").innerHTML = "";
@@ -1311,6 +1460,100 @@ function startTest() {
     }
   }, 1000);
 }
+
+
+// ---------------- Assessment integrity controls ----------------
+// These browser-side controls discourage leaving the test. They cannot provide
+// server-enforced or tamper-proof proctoring.
+function requestAssessmentFullscreen() {
+  if (document.fullscreenElement) return;
+  const target = document.documentElement;
+  if (target.requestFullscreen) {
+    target.requestFullscreen().then(() => {
+      fullscreenRequested = true;
+    }).catch(() => {
+      // Some browsers/devices deny fullscreen; the test remains usable.
+      showIntegrityMessage("Full-screen mode could not be enabled by this browser. Please use a supported desktop browser and keep the test tab active.", true);
+    });
+  }
+}
+
+function showIntegrityMessage(message, informational = false) {
+  if (testSubmitted) return;
+  const overlay = document.getElementById("integrityNotice");
+  const title = document.getElementById("integrityNoticeTitle");
+  const count = document.getElementById("integrityCount");
+  document.getElementById("integrityMessage").textContent = message;
+  overlay.classList.toggle("critical", !informational && integrityWarnings >= 2);
+  title.innerHTML = informational
+    ? '<i class="fa fa-info-circle me-2"></i>Full-Screen Notice'
+    : '<i class="fa fa-exclamation-triangle me-2"></i>Assessment Warning';
+  count.textContent = informational
+    ? "PLEASE NOTE"
+    : `WARNING ${integrityWarnings} OF 2`;
+  overlay.style.display = "flex";
+  integrityNoticeOpen = true;
+}
+
+function registerIntegrityViolation(reason) {
+  if (testSubmitted || !document.getElementById("quizBox") ||
+      document.getElementById("quizBox").style.display === "none") return;
+
+  const now = Date.now();
+  // Prevent duplicate counts when visibilitychange and blur fire together.
+  if (now - lastViolationAt < 1800) return;
+  lastViolationAt = now;
+  integrityWarnings += 1;
+
+  if (integrityWarnings >= 3) {
+    submitTest(true, "Automatically submitted after the third assessment integrity warning.");
+    return;
+  }
+
+  showIntegrityMessage(
+    `${reason} This is warning ${integrityWarnings} of 2. A third detected violation will automatically submit your assessment. Please remain on the test screen.`
+  );
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) registerIntegrityViolation("Leaving the assessment tab or minimising the browser was detected.");
+});
+
+window.addEventListener("blur", () => {
+  if (document.getElementById("quizBox")?.style.display !== "none") {
+    registerIntegrityViolation("The assessment window lost focus.");
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  if (fullscreenRequested && !document.fullscreenElement && !testSubmitted) {
+    registerIntegrityViolation("Full-screen mode was exited.");
+  }
+});
+
+// Block common browser zoom gestures and keyboard shortcuts while the test is active.
+document.addEventListener("wheel", event => {
+  if (!testSubmitted && event.ctrlKey) event.preventDefault();
+}, { passive: false });
+
+document.addEventListener("keydown", event => {
+  if (testSubmitted) return;
+  const key = event.key;
+  const zoomShortcut = (event.ctrlKey || event.metaKey) &&
+    (key === "+" || key === "-" || key === "=" || key === "0");
+  const devtoolsShortcut = key === "F12" ||
+    ((event.ctrlKey || event.metaKey) && event.shiftKey && ["I", "J", "C"].includes(key.toUpperCase()));
+  if (zoomShortcut || devtoolsShortcut) {
+    event.preventDefault();
+    if (zoomShortcut) showIntegrityMessage("Browser zoom shortcuts are disabled during the assessment. Please keep the display at its current size.", true);
+  }
+}, true);
+
+document.addEventListener("contextmenu", event => {
+  if (!testSubmitted && document.getElementById("quizBox")?.style.display !== "none") {
+    event.preventDefault();
+  }
+});
 
 function updateTimerDisplay() {
   const minutes = Math.floor(timeLeft / 60);
@@ -1427,10 +1670,14 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function submitTest(autoSubmitted) {
+function submitTest(autoSubmitted, submissionReason = "") {
   if (testSubmitted) return;
   testSubmitted = true;
   clearInterval(timer);
+  document.body.classList.remove("assessment-active");
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
 
   const correct = questions.reduce((total, question, index) =>
     total + (userAnswers[index] === question.answer ? 1 : 0), 0);
@@ -1467,7 +1714,7 @@ function submitTest(autoSubmitted) {
           <div class="report-detail"><span class="report-label">Candidate Name</span><strong class="report-value">${escapeHTML(userName)}</strong></div>
           <div class="report-detail"><span class="report-label">Email Address</span><strong class="report-value">${escapeHTML(userEmail)}</strong></div>
           <div class="report-detail"><span class="report-label">Assessment</span><strong class="report-value">${escapeHTML(subjectName)}</strong></div>
-          <div class="report-detail"><span class="report-label">Submission Status</span><strong class="report-value">${autoSubmitted ? "Auto-submitted (time completed)" : "Submitted by candidate"}</strong></div>
+          <div class="report-detail"><span class="report-label">Submission Status</span><strong class="report-value">${autoSubmitted ? (submissionReason ? "Auto-submitted (integrity policy)" : "Auto-submitted (time completed)") : "Submitted by candidate"}</strong></div>
           <div class="report-detail"><span class="report-label">Date &amp; Time</span><strong class="report-value">${escapeHTML(submittedAt)}</strong></div>
           <div class="report-detail"><span class="report-label">Assessment Type</span><strong class="report-value">Online Skill Assessment</strong></div>
         </section>
@@ -1478,7 +1725,7 @@ function submitTest(autoSubmitted) {
           <div class="col-6 col-md-3"><div class="result-stat"><div class="small">Attempted</div><h3>${attempted}</h3></div></div>
           <div class="col-6 col-md-3"><div class="result-stat"><div class="small">Unanswered</div><h3>${unanswered}</h3></div></div>
         </div>
-        <p class="report-note">This document records the candidate's performance in the above online assessment. The score is calculated from the responses submitted through the CS Vision Online Test Portal. This is a computer-generated report and is valid without a physical stamp. Please retain the Report ID for reference.</p>
+        <p class="report-note">This document records the candidate's performance in the above online assessment. The score is calculated from the responses submitted through the CS Vision Online Test Portal. ${submissionReason ? escapeHTML(submissionReason) + " " : ""}This is a computer-generated report and is valid without a physical stamp. Please retain the Report ID for reference.</p>
         <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
           <div class="report-signature">
             <img src="img/Chandan_Sign.jpeg" alt="Authorized signature">
