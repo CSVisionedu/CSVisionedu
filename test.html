@@ -84,6 +84,16 @@
   user-select:none;
 }
 body.assessment-active #candidateWatermark{display:flex}
+
+/* Candidate-facing assessment welcome header */
+#assessmentWelcome{position:relative;z-index:1;text-align:center;padding:16px 18px;margin:0 0 18px;border:1px solid #d8e3f0;border-radius:14px;background:linear-gradient(135deg,#f4f8fd 0%,#ffffff 100%);box-shadow:0 4px 14px rgba(16,43,78,.06)}
+#assessmentWelcome .welcome-kicker{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#3972ad;margin-bottom:5px}
+#assessmentWelcome h2{font-size:clamp(19px,2.6vw,27px);font-weight:800;color:#102b4e;margin:0 0 5px}
+#assessmentWelcome .welcome-candidate{font-size:14px;color:#344b67;margin:0}
+#assessmentWelcome .welcome-candidate strong{color:#0d5ca8}
+#assessmentWelcome .welcome-subject{display:inline-flex;align-items:center;gap:7px;margin:10px auto 0;padding:6px 13px;border:1px solid #c9d9ec;border-radius:999px;background:#edf5ff;color:#174b7d;font-size:13px;font-weight:700}
+#assessmentWelcome .welcome-subject span{font-weight:500;color:#58718c}
+#assessmentWelcome .welcome-tagline{font-size:12px;color:#718096;margin:5px 0 0}
 body.assessment-active #quizBox>*:not(#candidateWatermark){position:relative;z-index:1}
 @media(max-width:600px){.report-topband{padding:18px;align-items:flex-start}.report-brand img{width:54px;height:54px}.report-brand h2{font-size:21px}.report-ref{font-size:10px}.report-content{padding:20px 16px}.report-meta{grid-template-columns:1fr}.report-detail{border-right:0!important;border-bottom:1px solid #e8edf3!important}.report-detail:last-child{border-bottom:0!important}}
 @media print{
@@ -171,6 +181,300 @@ body.assessment-active #quizBox button{touch-action:manipulation}
   body.assessment-active #quizBox{padding-top:10px!important;padding-bottom:10px!important}
 }
 @media(max-width:600px){.integrity-dialog-head,.integrity-dialog-body{padding:19px}.integrity-dialog-foot{padding:0 19px 19px}}
+
+/* Compact, viewport-fitted assessment layout: keep header, status and controls visible. */
+body.assessment-active #quizBox{
+  display:flex!important;flex-direction:column!important;gap:7px!important;
+  overflow:hidden!important;padding:clamp(9px,1.5vh,16px) clamp(10px,2vw,22px)!important;
+}
+body.assessment-active #assessmentWelcome{
+  flex:0 0 auto;padding:7px 12px!important;margin:0!important;border-radius:10px!important;
+}
+body.assessment-active #assessmentWelcome .welcome-kicker{font-size:9px;margin-bottom:2px;letter-spacing:1.4px}
+body.assessment-active #assessmentWelcome h2{font-size:clamp(16px,2vw,21px);margin:0 0 2px}
+body.assessment-active #assessmentWelcome .welcome-candidate{font-size:12px;line-height:1.25}
+body.assessment-active #assessmentWelcome .welcome-subject{font-size:11px;margin:4px auto 0;padding:3px 10px}
+body.assessment-active #assessmentWelcome .welcome-tagline{font-size:10px;margin:2px 0 0}
+body.assessment-active #quizBox > .d-flex:first-of-type{
+  flex:0 0 auto;position:relative!important;top:auto!important;padding:2px 0 0!important;margin:0!important;
+}
+body.assessment-active #progress{font-size:13px}
+body.assessment-active #answerProgress{font-size:10px!important}
+body.assessment-active #timer{font-size:clamp(17px,2vw,22px);line-height:1.1}
+body.assessment-active #quizBox > .progress{flex:0 0 5px;height:5px!important;margin:0!important}
+body.assessment-active #questionPalette{
+  flex:0 0 auto;display:flex;flex-wrap:nowrap!important;gap:5px!important;
+  max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:2px 1px 5px!important;margin:0!important;scrollbar-width:thin;
+}
+body.assessment-active #questionPalette .question-nav{flex:0 0 30px;width:30px;height:30px;font-size:11px;border-radius:6px}
+body.assessment-active #quizBox > hr{display:none!important}
+body.assessment-active #quiz{
+  flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;
+  padding:5px 2px 8px!important;margin:0!important;scrollbar-width:thin;
+}
+body.assessment-active #quiz h5{font-size:clamp(14px,1.7vw,18px);line-height:1.35;margin:0 0 8px!important}
+body.assessment-active #quiz .option{
+  min-height:0!important;padding:clamp(6px,1vh,10px) 10px!important;
+  margin:4px 0!important;font-size:clamp(12px,1.25vw,15px);line-height:1.3;border-radius:7px;
+}
+body.assessment-active #quizBox > .d-flex:last-child{
+  flex:0 0 auto;margin:0!important;padding-top:6px;border-top:1px solid #e8edf3;
+  background:#fff;z-index:4;
+}
+body.assessment-active #quizBox > .d-flex:last-child .btn{
+  min-height:34px;padding:6px 11px!important;font-size:12px;line-height:1.2;
+}
+@media(max-width:600px){
+  body.assessment-active #assessmentWelcome .welcome-tagline{display:none}
+  body.assessment-active #questionPalette .question-nav{flex-basis:27px;width:27px;height:27px}
+  body.assessment-active #quizBox > .d-flex:last-child{gap:5px!important}
+  body.assessment-active #quizBox > .d-flex:last-child .btn{font-size:11px;padding:6px 8px!important}
+}
+@media(max-height:700px){
+  body.assessment-active #assessmentWelcome{padding:5px 10px!important}
+  body.assessment-active #assessmentWelcome .welcome-tagline{display:none}
+  body.assessment-active #questionPalette .question-nav{height:25px;width:27px;flex-basis:27px}
+  body.assessment-active #quiz .option{padding:5px 9px!important;margin:3px 0!important}
+  body.assessment-active #quizBox{gap:5px!important}
+}
+
+
+
+/* ===== Final responsive visual polish: candidate entry + live assessment ===== */
+:root{
+  --cv-navy:#102b4e;
+  --cv-blue:#1769aa;
+  --cv-line:#dce5ef;
+  --cv-muted:#64748b;
+}
+body{color:#26384d}
+#userForm{
+  max-width:940px;
+  padding:clamp(20px,3vw,34px)!important;
+  border:1px solid #dce5ef!important;
+  border-radius:18px!important;
+  background:#fff;
+  box-shadow:0 16px 42px rgba(16,43,78,.09)!important;
+}
+#userForm .form-heading{
+  position:relative;
+  padding:0 0 18px;
+  margin-bottom:22px!important;
+  border-bottom:1px solid #e8eef5;
+}
+#userForm .form-heading:after{
+  content:"";
+  position:absolute;left:0;bottom:-1px;width:76px;height:3px;
+  border-radius:4px;background:linear-gradient(90deg,#1769aa,#54a6e8);
+}
+#userForm .form-heading h4{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.35px}
+#userForm .form-heading p{font-size:14px;line-height:1.55}
+#userForm .form-label{font-size:13px;font-weight:800!important}
+#userForm .form-control{
+  min-height:50px!important;
+  background:#fbfdff;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#userForm .form-control:focus{background:#fff}
+#userForm .form-text{margin-top:7px;line-height:1.4}
+#userForm .subject-heading{
+  padding:15px 16px 12px;
+  margin:5px 0 12px!important;
+  border:1px solid #e5edf5;
+  border-radius:11px;
+  background:#f7faff;
+}
+#userForm .subject-heading h5{font-size:16px}
+#subjectList{row-gap:10px!important}
+#subjectList>[class*="col"]{display:flex}
+#subjectList .subject-card{
+  width:100%;min-height:68px!important;padding:12px!important;
+  border:1px solid #dce5ef!important;border-radius:11px!important;
+  background:linear-gradient(180deg,#fff,#f9fbfe);
+  font-size:14px;line-height:1.35;
+  box-shadow:0 2px 7px rgba(16,43,78,.035);
+}
+#subjectList .subject-card:hover{
+  border-color:#8bb9e5!important;background:#f1f7ff;
+  box-shadow:0 5px 14px rgba(23,105,170,.09);
+}
+#subjectList .subject-card.active{
+  border-color:#1769aa!important;
+  background:linear-gradient(135deg,#1769aa,#0e4f88)!important;
+  color:#fff!important;
+  box-shadow:0 7px 17px rgba(23,105,170,.2)!important;
+}
+#userForm #startTest,
+#userForm>.btn-primary{
+  min-height:52px!important;margin-top:22px!important;
+  border:0;border-radius:10px!important;
+  background:linear-gradient(100deg,#125b99,#1976bd);
+  box-shadow:0 7px 17px rgba(23,105,170,.18);
+  font-size:15px;letter-spacing:.2px;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+#userForm>.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(23,105,170,.24)}
+
+/* The active assessment is a flexible application-like workspace. */
+body.assessment-active > .container.py-5{
+  padding:clamp(7px,1.2vw,16px)!important;
+  display:flex!important;align-items:stretch;justify-content:center;
+}
+body.assessment-active #quizBox{
+  width:100%!important;max-width:1440px!important;
+  height:calc(100dvh - clamp(14px,2.4vw,32px))!important;
+  max-height:calc(100dvh - clamp(14px,2.4vw,32px))!important;
+  min-height:0!important;
+  display:flex!important;flex-direction:column!important;
+  gap:clamp(7px,1.1vh,13px)!important;
+  padding:clamp(10px,1.5vw,20px)!important;
+  border:1px solid #dce5ef!important;border-radius:15px!important;
+  box-shadow:0 8px 30px rgba(16,43,78,.08)!important;
+  background:rgba(255,255,255,.97);
+}
+body.assessment-active #assessmentWelcome{
+  flex:0 0 auto;
+  padding:clamp(7px,1.15vh,12px) 14px!important;
+  margin:0!important;
+  border-color:#dce7f3;
+  background:linear-gradient(105deg,#f0f6fd 0%,#fff 60%,#f7fbff 100%);
+}
+body.assessment-active #assessmentWelcome h2{
+  font-size:clamp(16px,1.8vw,23px)!important;
+  line-height:1.2;
+}
+body.assessment-active #assessmentWelcome .welcome-candidate{font-size:clamp(11px,1vw,13px)}
+body.assessment-active #assessmentWelcome .welcome-subject{margin-top:5px!important}
+body.assessment-active #quizBox>.d-flex:first-of-type{
+  min-height:34px;align-items:center!important;
+}
+body.assessment-active #progress{font-size:clamp(12px,1.1vw,14px);color:#183b60}
+body.assessment-active #answerProgress{font-size:11px!important}
+body.assessment-active #timer{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:84px;padding:6px 12px;border:1px solid #f1d5d7;
+  border-radius:9px;background:#fff7f7;color:#bd2935!important;
+  font-variant-numeric:tabular-nums;
+}
+body.assessment-active #quizBox>.progress{
+  flex:0 0 6px!important;height:6px!important;border-radius:20px;
+  background:#e9eff6;overflow:hidden;
+}
+body.assessment-active #progressBar{border-radius:20px}
+body.assessment-active #questionPalette{
+  flex:0 0 auto!important;min-height:34px;
+  display:flex!important;align-items:center;
+  flex-wrap:nowrap!important;gap:7px!important;
+  max-height:48px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:3px 2px 7px!important;margin:0!important;
+  border-bottom:1px solid #edf1f6;
+}
+body.assessment-active #questionPalette .question-nav{
+  flex:0 0 34px!important;width:34px!important;height:34px!important;
+  border-radius:8px!important;font-size:12px!important;
+  transition:transform .15s ease,background .15s ease;
+}
+body.assessment-active #questionPalette .question-nav:hover{transform:translateY(-1px)}
+body.assessment-active #quizBox>hr{display:none!important}
+body.assessment-active #quiz{
+  flex:1 1 0!important;min-height:0!important;width:100%;
+  overflow:auto!important;overscroll-behavior:contain;
+  padding:clamp(8px,1.2vw,16px)!important;margin:0!important;
+  border:1px solid #e6edf5;border-radius:12px;
+  background:#fff;scrollbar-width:thin;
+}
+body.assessment-active #quiz h5{
+  color:#183b60;font-size:clamp(15px,1.45vw,19px)!important;
+  line-height:1.5!important;font-weight:800;
+  margin:0 0 16px!important;
+}
+body.assessment-active #quiz .option{
+  display:flex!important;align-items:flex-start;
+  width:100%;min-height:44px!important;
+  padding:11px 14px!important;margin:0 0 10px!important;
+  border:1px solid #dfe7f0!important;border-radius:9px!important;
+  background:#fbfcfe!important;color:#26384d!important;
+  font-size:clamp(13px,1.12vw,15px)!important;line-height:1.45!important;
+  white-space:normal;overflow-wrap:anywhere;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+body.assessment-active #quiz .option:hover{
+  border-color:#8db8df!important;background:#f4f8fd!important;
+}
+body.assessment-active #quiz .option.selected{
+  border-color:#1769aa!important;
+  background:#eaf3fc!important;color:#104d80!important;
+  box-shadow:inset 0 0 0 1px #1769aa;
+}
+body.assessment-active #assessmentControls{
+  flex:0 0 auto!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:10px!important;
+  min-height:46px;margin:0!important;padding:8px 0 0!important;
+  border-top:1px solid #e8eef5;background:#fff;
+}
+body.assessment-active #assessmentControls>.btn,
+body.assessment-active #assessmentControls .d-flex>.btn{
+  min-height:38px!important;padding:8px 15px!important;
+  border-radius:8px!important;font-size:12px!important;font-weight:700;
+  white-space:nowrap;
+}
+body.assessment-active #assessmentControls .d-flex{
+  display:flex!important;align-items:center;gap:9px!important;
+}
+body.assessment-active #assessmentControls .btn-primary{
+  background:#1769aa;border-color:#1769aa;
+}
+body.assessment-active #assessmentControls .btn-danger{
+  background:#b83240;border-color:#b83240;
+}
+body.assessment-active #quizBox button{touch-action:manipulation}
+@media(min-width:1100px){
+  body.assessment-active #quiz{padding:18px 22px!important}
+  body.assessment-active #quiz .option{max-width:100%;margin-bottom:11px!important}
+}
+@media(max-width:700px){
+  #userForm{padding:19px!important;border-radius:14px!important}
+  #userForm .form-heading{margin-bottom:17px!important}
+  #subjectList .subject-card{min-height:56px!important;font-size:13px}
+  body.assessment-active #quizBox{
+    padding:8px!important;gap:6px!important;border-radius:10px!important;
+    height:calc(100dvh - 14px)!important;max-height:calc(100dvh - 14px)!important;
+  }
+  body.assessment-active #assessmentWelcome{padding:7px 8px!important}
+  body.assessment-active #assessmentWelcome h2{font-size:16px!important}
+  body.assessment-active #assessmentWelcome .welcome-tagline{display:none}
+  body.assessment-active #questionPalette{gap:5px!important}
+  body.assessment-active #questionPalette .question-nav{
+    flex-basis:30px!important;width:30px!important;height:30px!important;
+  }
+  body.assessment-active #quiz{padding:10px!important}
+  body.assessment-active #quiz .option{padding:9px 10px!important;margin-bottom:7px!important}
+  body.assessment-active #assessmentControls{gap:6px!important}
+  body.assessment-active #assessmentControls>.btn,
+  body.assessment-active #assessmentControls .d-flex>.btn{
+    min-height:35px!important;padding:7px 9px!important;font-size:11px!important;
+  }
+  body.assessment-active #assessmentControls .d-flex{gap:5px!important}
+}
+@media(max-width:390px){
+  body.assessment-active #assessmentControls{flex-wrap:wrap!important}
+  body.assessment-active #assessmentControls>.btn{flex:1 1 auto}
+  body.assessment-active #assessmentControls .d-flex{flex:1 1 100%;justify-content:space-between}
+  body.assessment-active #assessmentControls .d-flex>.btn{flex:1 1 0}
+}
+@media(max-height:620px){
+  body.assessment-active #assessmentWelcome{padding:4px 8px!important}
+  body.assessment-active #assessmentWelcome .welcome-tagline{display:none}
+  body.assessment-active #assessmentWelcome .welcome-subject{margin-top:3px!important;padding:2px 8px!important}
+  body.assessment-active #quizBox{gap:5px!important}
+  body.assessment-active #quiz{padding:7px 10px!important}
+  body.assessment-active #quiz h5{margin-bottom:8px!important}
+  body.assessment-active #quiz .option{min-height:0!important;padding:7px 10px!important;margin-bottom:6px!important}
+  body.assessment-active #assessmentControls{min-height:38px;padding-top:5px!important}
+  body.assessment-active #assessmentControls>.btn,
+  body.assessment-active #assessmentControls .d-flex>.btn{min-height:32px!important;padding:5px 9px!important}
+}
 
 </style>
 </head>
@@ -283,6 +587,13 @@ CS Vision
 
 <div id="quizBox" class="quiz-box mt-4" style="display:none">
  <div id="candidateWatermark" aria-hidden="true"></div>
+ <div id="assessmentWelcome">
+   <div class="welcome-kicker">CS Vision • Skill Assessment</div>
+   <h2>Welcome to CS Vision Skill Assessment Portal</h2>
+   <p class="welcome-candidate">All the best, <strong id="welcomeCandidateName">Candidate</strong>!</p>
+   <div class="welcome-subject"><span>ASSESSMENT SUBJECT</span><strong id="welcomeSubjectName">Not selected</strong></div>
+   <p class="welcome-tagline">Demonstrate your knowledge. Showcase your skills. Achieve your goals.</p>
+ </div>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
   <div>
     <strong id="progress">Question 1</strong>
@@ -296,7 +607,7 @@ CS Vision
 <div id="questionPalette" class="question-palette mb-3" aria-label="Question navigation"></div>
 <hr>
 <div id="quiz" aria-live="polite"></div>
-<div class="d-flex flex-wrap justify-content-between gap-2 mt-4">
+<div id="assessmentControls" class="d-flex flex-wrap justify-content-between gap-2 mt-4">
   <button type="button" class="btn btn-outline-secondary" id="previousBtn" onclick="prevQuestion()">Previous</button>
   <div class="d-flex flex-wrap gap-2">
     <button type="button" class="btn btn-outline-primary" onclick="clearAnswer()">Clear Answer</button>
@@ -1442,6 +1753,8 @@ function startTest() {
 
   const watermark = document.getElementById("candidateWatermark");
   watermark.textContent = `${userName}\\n${userEmail}`;
+  document.getElementById("welcomeCandidateName").textContent = userName;
+  document.getElementById("welcomeSubjectName").textContent = getFullSubjectName(selectedTest);
   document.getElementById("userForm").style.display = "none";
   document.getElementById("quizBox").style.display = "block";
   document.getElementById("result").innerHTML = "";
